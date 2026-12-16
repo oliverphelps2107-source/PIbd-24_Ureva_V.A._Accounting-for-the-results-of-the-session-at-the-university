@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using WinFormsApp1.Entities;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
+using WinFormsApp1.Entities;
 
 namespace WinFormsApp1.Repositories.Implementations;
 
@@ -28,16 +28,22 @@ internal class ExamRepository : IExamRepository
 
     public void CreateExam(Exam exam)
     {
-        _logger.LogInformation("Добавление объекта");
+        _logger.LogInformation("Добавление объекта (транзакция)");
         _logger.LogDebug("Объект: {json}", JsonSerializer.Serialize(exam, _jsonOptions));
+
+        using var transaction = _context.Database.BeginTransaction();
         try
         {
             _context.ChangeTracker.Clear();
             _context.Exams.Add(exam);
             _context.SaveChanges();
+
+            transaction.Commit();
+            _logger.LogInformation("Транзакция завершена успешно");
         }
         catch (Exception ex)
         {
+            transaction.Rollback();
             _logger.LogError(ex, "Ошибка при добавлении объекта");
             throw;
         }
