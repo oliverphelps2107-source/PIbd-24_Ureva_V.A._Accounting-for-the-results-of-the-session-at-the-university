@@ -1,11 +1,14 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
-using WinFormsApp1.Repositories;
-using WinFormsApp1.Repositories.Implementations;
+using PdfSharp.Fonts;
+using PdfSharp.Snippets.Font;
 using Serilog;
 using Unity;
 using Unity.Lifetime;
 using Unity.Microsoft.Logging;
+using WinFormsApp1.Reports;
+using WinFormsApp1.Repositories;
+using WinFormsApp1.Repositories.Implementations;
 
 namespace WinFormsApp1;
 
@@ -14,6 +17,12 @@ internal static class Program
     [STAThread]
     static void Main()
     {
+        // Лицензия для PDFsharp/MigraDoc (обязательно для версии 6.5+)
+        PdfSharp.PdfSharpLicense.SetAgplLicense();
+
+        // Резолвер шрифтов (решает ошибку с 'Courier New' / 'Arial')
+        GlobalFontSettings.FontResolver = new FailsafeFontResolver();
+
         ApplicationConfiguration.Initialize();
         Application.Run(CreateContainer().Resolve<MainForm>());
     }
@@ -36,6 +45,11 @@ internal static class Program
         container.RegisterType<IStudentRepository, StudentRepository>(new TransientLifetimeManager());
         container.RegisterType<IExamRepository, ExamRepository>(new TransientLifetimeManager());
         container.RegisterType<ISessionResultRepository, SessionResultRepository>(new TransientLifetimeManager());
+
+        // Отчёты
+        container.RegisterType<DocReport>(new TransientLifetimeManager());
+        container.RegisterType<TableReport>(new TransientLifetimeManager());
+        container.RegisterType<ChartReport>(new TransientLifetimeManager());
 
         return container;
     }
