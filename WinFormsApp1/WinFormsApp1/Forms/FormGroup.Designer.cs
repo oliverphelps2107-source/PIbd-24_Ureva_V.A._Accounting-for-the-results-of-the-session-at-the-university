@@ -105,7 +105,7 @@
             Controls.Add(label2);
             Controls.Add(label1);
             Name = "FormGroup";
-            Text = "FormGroup";
+            Text = "Добавление группы";
             ((System.ComponentModel.ISupportInitialize)numericUpDownDepartmentId).EndInit();
             ResumeLayout(false);
             PerformLayout();

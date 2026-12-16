@@ -127,7 +127,7 @@
             Controls.Add(label2);
             Controls.Add(label1);
             Name = "FormStudent";
-            Text = "FormStudent";
+            Text = "Добавление студента";
             ((System.ComponentModel.ISupportInitialize)numericUpDownGroupId).EndInit();
             ResumeLayout(false);
             PerformLayout();

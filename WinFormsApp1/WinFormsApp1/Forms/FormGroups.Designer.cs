@@ -97,7 +97,7 @@
             Controls.Add(dataGridViewData);
             Controls.Add(panel1);
             Name = "FormGroups";
-            Text = "FormGroups";
+            Text = "Группы";
             Load += FormGroups_Load;
             panel1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dataGridViewData).EndInit();

@@ -97,7 +97,7 @@
             Controls.Add(dataGridViewData);
             Controls.Add(panel1);
             Name = "FormDepartments";
-            Text = "FormDepartments";
+            Text = "Кафедры";
             Load += FormDepartments_Load;
             panel1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dataGridViewData).EndInit();

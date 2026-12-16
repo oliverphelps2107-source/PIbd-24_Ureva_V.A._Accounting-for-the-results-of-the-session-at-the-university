@@ -134,7 +134,7 @@
             Controls.Add(label2);
             Controls.Add(label1);
             Name = "FormSessionResult";
-            Text = "FormSessionResult";
+            Text = "Добавление результатов сессии";
             ((System.ComponentModel.ISupportInitialize)numericUpDownAverageGrade).EndInit();
             ((System.ComponentModel.ISupportInitialize)numericUpDownScholarship).EndInit();
             ResumeLayout(false);

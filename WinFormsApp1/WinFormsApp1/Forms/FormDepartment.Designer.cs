@@ -105,7 +105,7 @@
             Controls.Add(label2);
             Controls.Add(label1);
             Name = "FormDepartment";
-            Text = "FormDepartment";
+            Text = "Добавление кафедр";
             ((System.ComponentModel.ISupportInitialize)numericUpDownFacultyId).EndInit();
             ResumeLayout(false);
             PerformLayout();

@@ -29,8 +29,8 @@
         private void InitializeComponent()
         {
             panel1 = new Panel();
-            dataGridViewData = new DataGridView();
             buttonAdd = new Button();
+            dataGridViewData = new DataGridView();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewData).BeginInit();
             SuspendLayout();
@@ -44,6 +44,16 @@
             panel1.Size = new Size(100, 450);
             panel1.TabIndex = 0;
             // 
+            // buttonAdd
+            // 
+            buttonAdd.Location = new Point(3, 192);
+            buttonAdd.Name = "buttonAdd";
+            buttonAdd.Size = new Size(94, 29);
+            buttonAdd.TabIndex = 0;
+            buttonAdd.Text = "Добавить";
+            buttonAdd.UseVisualStyleBackColor = true;
+            buttonAdd.Click += buttonAdd_Click;
+            // 
             // dataGridViewData
             // 
             dataGridViewData.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
@@ -55,16 +65,6 @@
             dataGridViewData.Size = new Size(700, 450);
             dataGridViewData.TabIndex = 1;
             // 
-            // buttonAdd
-            // 
-            buttonAdd.Location = new Point(3, 192);
-            buttonAdd.Name = "buttonAdd";
-            buttonAdd.Size = new Size(94, 29);
-            buttonAdd.TabIndex = 0;
-            buttonAdd.Text = "Добавить";
-            buttonAdd.UseVisualStyleBackColor = true;
-            buttonAdd.Click += buttonAdd_Click;
-            // 
             // FormExams
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -73,7 +73,7 @@
             Controls.Add(dataGridViewData);
             Controls.Add(panel1);
             Name = "FormExams";
-            Text = "FormExams";
+            Text = "Экзамены";
             Load += FormExams_Load;
             panel1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dataGridViewData).EndInit();

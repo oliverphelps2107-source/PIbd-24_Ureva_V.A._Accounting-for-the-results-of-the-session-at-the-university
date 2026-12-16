@@ -30,9 +30,9 @@
         {
             dataGridViewData = new DataGridView();
             panel1 = new Panel();
-            buttonAdd = new Button();
-            buttonEdit = new Button();
             buttonDelete = new Button();
+            buttonEdit = new Button();
+            buttonAdd = new Button();
             ((System.ComponentModel.ISupportInitialize)dataGridViewData).BeginInit();
             panel1.SuspendLayout();
             SuspendLayout();
@@ -65,15 +65,15 @@
             panel1.Size = new Size(100, 450);
             panel1.TabIndex = 1;
             // 
-            // buttonAdd
+            // buttonDelete
             // 
-            buttonAdd.Location = new Point(3, 161);
-            buttonAdd.Name = "buttonAdd";
-            buttonAdd.Size = new Size(94, 29);
-            buttonAdd.TabIndex = 0;
-            buttonAdd.Text = "Добавить";
-            buttonAdd.UseVisualStyleBackColor = true;
-            buttonAdd.Click += buttonAdd_Click;
+            buttonDelete.Location = new Point(3, 257);
+            buttonDelete.Name = "buttonDelete";
+            buttonDelete.Size = new Size(94, 29);
+            buttonDelete.TabIndex = 2;
+            buttonDelete.Text = "Удалить";
+            buttonDelete.UseVisualStyleBackColor = true;
+            buttonDelete.Click += buttonDelete_Click;
             // 
             // buttonEdit
             // 
@@ -85,15 +85,15 @@
             buttonEdit.UseVisualStyleBackColor = true;
             buttonEdit.Click += buttonEdit_Click;
             // 
-            // buttonDelete
+            // buttonAdd
             // 
-            buttonDelete.Location = new Point(3, 257);
-            buttonDelete.Name = "buttonDelete";
-            buttonDelete.Size = new Size(94, 29);
-            buttonDelete.TabIndex = 2;
-            buttonDelete.Text = "Удалить";
-            buttonDelete.UseVisualStyleBackColor = true;
-            buttonDelete.Click += buttonDelete_Click;
+            buttonAdd.Location = new Point(3, 161);
+            buttonAdd.Name = "buttonAdd";
+            buttonAdd.Size = new Size(94, 29);
+            buttonAdd.TabIndex = 0;
+            buttonAdd.Text = "Добавить";
+            buttonAdd.UseVisualStyleBackColor = true;
+            buttonAdd.Click += buttonAdd_Click;
             // 
             // FormFaculties
             // 
@@ -103,7 +103,7 @@
             Controls.Add(panel1);
             Controls.Add(dataGridViewData);
             Name = "FormFaculties";
-            Text = "Form";
+            Text = "Факультеты";
             Load += FormFaculties_Load;
             ((System.ComponentModel.ISupportInitialize)dataGridViewData).EndInit();
             panel1.ResumeLayout(false);

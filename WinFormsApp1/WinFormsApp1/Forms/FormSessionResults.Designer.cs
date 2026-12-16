@@ -73,7 +73,7 @@
             Controls.Add(panel1);
             Controls.Add(dataGridViewData);
             Name = "FormSessionResults";
-            Text = "FormSessionResults";
+            Text = "Результаты сессии";
             ((System.ComponentModel.ISupportInitialize)dataGridViewData).EndInit();
             panel1.ResumeLayout(false);
             ResumeLayout(false);

@@ -104,7 +104,7 @@
             Controls.Add(label2);
             Controls.Add(label1);
             Name = "FormDiscipline";
-            Text = "FormDiscipline";
+            Text = "Добавление дисциплины";
             ResumeLayout(false);
             PerformLayout();
         }

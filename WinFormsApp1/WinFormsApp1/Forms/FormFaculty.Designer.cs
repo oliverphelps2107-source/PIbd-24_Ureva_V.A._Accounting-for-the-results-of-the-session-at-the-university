@@ -81,7 +81,7 @@
             Controls.Add(textBoxName);
             Controls.Add(label1);
             Name = "FormFaculty";
-            Text = "FormFaculty";
+            Text = "Добавление факультета";
             ResumeLayout(false);
             PerformLayout();
         }

@@ -127,7 +127,7 @@
             Controls.Add(label2);
             Controls.Add(label1);
             Name = "FormExam";
-            Text = "FormExam";
+            Text = "Добавление экзамена";
             ResumeLayout(false);
             PerformLayout();
         }

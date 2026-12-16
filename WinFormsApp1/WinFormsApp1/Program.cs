@@ -18,7 +18,6 @@ namespace WinFormsApp1
             Application.Run(CreateContainer().Resolve<MainForm>());
         }
 
-        // Тот самый метод, который требует Задание №5
         private static IUnityContainer CreateContainer()
         {
             // 1. Создаем экземпляр контейнера

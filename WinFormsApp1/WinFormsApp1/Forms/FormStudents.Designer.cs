@@ -73,7 +73,7 @@
             Controls.Add(dataGridViewData);
             Controls.Add(panel1);
             Name = "FormStudents";
-            Text = "FormStudents";
+            Text = "Студенты";
             Load += FormStudents_Load;
             panel1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dataGridViewData).EndInit();
