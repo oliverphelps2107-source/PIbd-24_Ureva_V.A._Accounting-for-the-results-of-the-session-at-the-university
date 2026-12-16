@@ -11,7 +11,7 @@ using WinFormsApp1.Repositories;
 namespace WinFormsApp1.Migrations
 {
     [DbContext(typeof(DataContext))]
-    [Migration("20261216210424_InitialCreate")]
+    [Migration("20261216212811_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -78,10 +78,8 @@ namespace WinFormsApp1.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("DisciplineName")
-                        .IsRequired()
-                        .HasColumnType("text")
-                        .HasColumnName("DisciplineName");
+                    b.Property<int>("DisciplineId")
+                        .HasColumnType("integer");
 
                     b.Property<int>("Grade")
                         .HasColumnType("integer");
@@ -89,12 +87,9 @@ namespace WinFormsApp1.Migrations
                     b.Property<int>("StudentId")
                         .HasColumnType("integer");
 
-                    b.Property<string>("TeacherName")
-                        .IsRequired()
-                        .HasColumnType("text")
-                        .HasColumnName("TeacherName");
-
                     b.HasKey("Id");
+
+                    b.HasIndex("DisciplineId");
 
                     b.HasIndex("StudentId");
 
@@ -206,11 +201,19 @@ namespace WinFormsApp1.Migrations
 
             modelBuilder.Entity("WinFormsApp1.Entities.Exam", b =>
                 {
+                    b.HasOne("WinFormsApp1.Entities.Discipline", "Discipline")
+                        .WithMany()
+                        .HasForeignKey("DisciplineId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("WinFormsApp1.Entities.Student", "Student")
                         .WithMany()
                         .HasForeignKey("StudentId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Discipline");
 
                     b.Navigation("Student");
                 });

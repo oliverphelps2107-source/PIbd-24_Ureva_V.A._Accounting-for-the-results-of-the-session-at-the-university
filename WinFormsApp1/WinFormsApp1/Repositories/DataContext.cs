@@ -50,6 +50,12 @@ public class DataContext : DbContext
             .HasForeignKey(e => e.StudentId)
             .OnDelete(DeleteBehavior.Cascade);
 
+        modelBuilder.Entity<Exam>()
+            .HasOne(e => e.Discipline)
+            .WithMany()
+            .HasForeignKey(e => e.DisciplineId)
+            .OnDelete(DeleteBehavior.Cascade);
+
         modelBuilder.Entity<SessionResult>()
             .HasOne(r => r.Student)
             .WithOne()

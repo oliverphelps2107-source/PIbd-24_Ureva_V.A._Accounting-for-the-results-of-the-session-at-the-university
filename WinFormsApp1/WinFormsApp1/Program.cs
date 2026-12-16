@@ -1,42 +1,54 @@
-using System;
-using System.Windows.Forms;
-using Unity;
-using Unity.Lifetime;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
 using WinFormsApp1.Repositories;
 using WinFormsApp1.Repositories.Implementations;
+using Serilog;
+using Unity;
+using Unity.Lifetime;
+using Unity.Microsoft.Logging;
 
-namespace WinFormsApp1
+namespace WinFormsApp1;
+
+internal static class Program
 {
-    internal static class Program
+    [STAThread]
+    static void Main()
     {
-        [STAThread]
-        static void Main()
-        {
-            ApplicationConfiguration.Initialize();
+        ApplicationConfiguration.Initialize();
+        Application.Run(CreateContainer().Resolve<MainForm>());
+    }
 
-            // Создаем контейнер и делегируем ему создание главной формы
-            Application.Run(CreateContainer().Resolve<MainForm>());
-        }
+    private static IUnityContainer CreateContainer()
+    {
+        var container = new UnityContainer();
+        container.AddExtension(new LoggingExtension(CreateLoggerFactory()));
 
-        private static IUnityContainer CreateContainer()
-        {
-            // 1. Создаем экземпляр контейнера
-            var container = new UnityContainer();
+        // Регистрируем DataContext
+        container.RegisterType<DataContext>(new TransientLifetimeManager());
 
-            // 2. Регистрируем все зависимости (Интерфейс -> Реализация)
-            // Справочники
-            container.RegisterType<IFacultyRepository, FacultyRepository>(new TransientLifetimeManager());
-            container.RegisterType<IDepartmentRepository, DepartmentRepository>(new TransientLifetimeManager());
-            container.RegisterType<IGroupRepository, GroupRepository>(new TransientLifetimeManager());
-            container.RegisterType<IDisciplineRepository, DisciplineRepository>(new TransientLifetimeManager());
+        // Справочники
+        container.RegisterType<IFacultyRepository, FacultyRepository>(new TransientLifetimeManager());
+        container.RegisterType<IDepartmentRepository, DepartmentRepository>(new TransientLifetimeManager());
+        container.RegisterType<IGroupRepository, GroupRepository>(new TransientLifetimeManager());
+        container.RegisterType<IDisciplineRepository, DisciplineRepository>(new TransientLifetimeManager());
 
-            // Операции
-            container.RegisterType<IStudentRepository, StudentRepository>(new TransientLifetimeManager());
-            container.RegisterType<IExamRepository, ExamRepository>(new TransientLifetimeManager());
-            container.RegisterType<ISessionResultRepository, SessionResultRepository>(new TransientLifetimeManager());
+        // Операции
+        container.RegisterType<IStudentRepository, StudentRepository>(new TransientLifetimeManager());
+        container.RegisterType<IExamRepository, ExamRepository>(new TransientLifetimeManager());
+        container.RegisterType<ISessionResultRepository, SessionResultRepository>(new TransientLifetimeManager());
 
-            // 3. Возвращаем готовый контейнер
-            return container;
-        }
+        return container;
+    }
+
+    private static LoggerFactory CreateLoggerFactory()
+    {
+        var loggerFactory = new LoggerFactory();
+        loggerFactory.AddSerilog(new LoggerConfiguration()
+            .ReadFrom.Configuration(new ConfigurationBuilder()
+                .SetBasePath(Directory.GetCurrentDirectory())
+                .AddJsonFile("appsettings.json")
+                .Build())
+            .CreateLogger());
+        return loggerFactory;
     }
 }

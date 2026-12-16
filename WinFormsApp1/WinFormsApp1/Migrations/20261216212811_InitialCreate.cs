@@ -106,13 +106,18 @@ namespace WinFormsApp1.Migrations
                     Id = table.Column<int>(type: "integer", nullable: false)
                         .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     StudentId = table.Column<int>(type: "integer", nullable: false),
-                    DisciplineName = table.Column<string>(type: "text", nullable: false),
-                    TeacherName = table.Column<string>(type: "text", nullable: false),
+                    DisciplineId = table.Column<int>(type: "integer", nullable: false),
                     Grade = table.Column<int>(type: "integer", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Exams", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Exams_Disciplines_DisciplineId",
+                        column: x => x.DisciplineId,
+                        principalTable: "Disciplines",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_Exams_Students_StudentId",
                         column: x => x.StudentId,
@@ -148,6 +153,11 @@ namespace WinFormsApp1.Migrations
                 column: "FacultyId");
 
             migrationBuilder.CreateIndex(
+                name: "IX_Exams_DisciplineId",
+                table: "Exams",
+                column: "DisciplineId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Exams_StudentId",
                 table: "Exams",
                 column: "StudentId");
@@ -173,13 +183,13 @@ namespace WinFormsApp1.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "Disciplines");
-
-            migrationBuilder.DropTable(
                 name: "Exams");
 
             migrationBuilder.DropTable(
                 name: "SessionResults");
+
+            migrationBuilder.DropTable(
+                name: "Disciplines");
 
             migrationBuilder.DropTable(
                 name: "Students");

@@ -40,8 +40,7 @@ namespace WinFormsApp1.Forms
                 var exam = Exam.CreateOperation(
                     0,
                     (int)comboBoxStudent.SelectedValue,
-                    comboBoxDiscipline.Text, 
-                    "Преподаватель", 
+                    (int)comboBoxDiscipline.SelectedValue,
                     (ExamGrade)comboBoxGrade.SelectedItem
                 );
 
