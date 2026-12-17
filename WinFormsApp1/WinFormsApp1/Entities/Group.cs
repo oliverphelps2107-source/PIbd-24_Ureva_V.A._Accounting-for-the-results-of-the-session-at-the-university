@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -8,9 +10,19 @@ namespace WinFormsApp1.Entities
 {
     public class Group
     {
-        public int Id { get; private set; }
-        public string Number { get; private set; } = string.Empty;
-        public int DepartmentId { get; private set; }
+        [Key]
+        public int Id { get; internal set; }
+
+        [Required]
+        [Column("Number")]
+        public string Number { get; internal set; } = string.Empty;
+
+        [ForeignKey(nameof(Department))]
+        public int DepartmentId { get; internal set; }
+
+        public Department? Department { get; internal set; }
+
+        public Group() { }
 
         public static Group CreateEntity(int id, string number, int departmentId)
         {
@@ -21,5 +33,7 @@ namespace WinFormsApp1.Entities
                 DepartmentId = departmentId
             };
         }
+
+        public override string ToString() => Number;
     }
 }

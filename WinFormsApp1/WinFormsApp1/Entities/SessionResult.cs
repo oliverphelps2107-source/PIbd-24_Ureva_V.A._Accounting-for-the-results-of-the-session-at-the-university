@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -8,10 +10,18 @@ namespace WinFormsApp1.Entities
 {
     public class SessionResult
     {
-        public int Id { get; private set; }
-        public int StudentId { get; private set; }
-        public double AverageGrade { get; private set; }
-        public decimal Scholarship { get; private set; }
+        [Key]
+        public int Id { get; internal set; }
+
+        [ForeignKey(nameof(Student))]
+        public int StudentId { get; internal set; }
+
+        public double AverageGrade { get; internal set; }
+        public decimal Scholarship { get; internal set; }
+
+        public Student? Student { get; internal set; }
+
+        public SessionResult() { }
 
         public static SessionResult CreateOperation(int id, int studentId, double averageGrade, decimal scholarship)
         {

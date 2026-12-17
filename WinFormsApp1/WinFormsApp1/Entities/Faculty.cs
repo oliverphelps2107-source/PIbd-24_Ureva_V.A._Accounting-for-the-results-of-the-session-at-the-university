@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -8,8 +10,14 @@ namespace WinFormsApp1.Entities
 {
     public class Faculty
     {
-        public int Id { get; private set; }
-        public string Name { get; private set; } = string.Empty;
+        [Key]
+        public int Id { get; internal set; }
+
+        [Required]
+        [Column("Name")]
+        public string Name { get; internal set; } = string.Empty;
+
+        public Faculty() { }
 
         public static Faculty CreateEntity(int id, string name)
         {
@@ -19,5 +27,7 @@ namespace WinFormsApp1.Entities
                 Name = name ?? string.Empty
             };
         }
+
+        public override string ToString() => Name;
     }
 }

@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -9,20 +11,29 @@ namespace WinFormsApp1.Entities
 {
     public class Exam
     {
-        public int Id { get; private set; }
-        public int StudentId { get; private set; } //ссылка на студента( связь М:М)
-        public string DisciplineName { get; private set; } = string.Empty; //ссылка на дисциплину
-        public string TeacherName { get; private set; } = string.Empty;
-        public ExamGrade Grade { get; private set; }
+        [Key]
+        public int Id { get; internal set; }
 
-        public static Exam CreateOperation(int id, int studentId, string disciplineName, string teacherName, ExamGrade grade)
+        [ForeignKey(nameof(Student))]
+        public int StudentId { get; internal set; }
+
+        [ForeignKey(nameof(Discipline))]
+        public int DisciplineId { get; internal set; }
+
+        public ExamGrade Grade { get; internal set; }
+
+        public Student? Student { get; internal set; }
+        public Discipline? Discipline { get; internal set; }
+
+        public Exam() { }
+
+        public static Exam CreateOperation(int id, int studentId, int disciplineId, ExamGrade grade)
         {
             return new Exam
             {
                 Id = id,
                 StudentId = studentId,
-                DisciplineName = disciplineName ?? string.Empty,
-                TeacherName = teacherName ?? string.Empty,
+                DisciplineId = disciplineId,
                 Grade = grade
             };
         }

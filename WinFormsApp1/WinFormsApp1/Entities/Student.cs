@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -9,11 +11,21 @@ namespace WinFormsApp1.Entities
 {
     public class Student
     {
-        // приватные сеттеры,нельзя изменить извне
-        public int Id { get; private set; }
-        public string FullName { get; private set; } = string.Empty;
-        public StudentStatus Status { get; private set; }
-        public int GroupId { get; private set; }
+        [Key]
+        public int Id { get; internal set; }
+
+        [Required]
+        [Column("FullName")]
+        public string FullName { get; internal set; } = string.Empty;
+
+        public StudentStatus Status { get; internal set; }
+
+        [ForeignKey(nameof(Group))]
+        public int GroupId { get; internal set; }
+
+        public Group? Group { get; internal set; }
+
+        public Student() { }
 
         //статич.метод для создания обьекта
         public static Student CreateEntity(int id, string fullName, StudentStatus status, int groupId)
@@ -26,5 +38,7 @@ namespace WinFormsApp1.Entities
                 GroupId = groupId
             };
         }
+
+        public override string ToString() => FullName;
     }
 }
