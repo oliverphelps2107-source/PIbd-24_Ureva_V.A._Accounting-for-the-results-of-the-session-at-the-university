@@ -21,6 +21,7 @@ internal static class Program
     private static IUnityContainer CreateContainer()
     {
         var container = new UnityContainer();
+        //подключение к Unity
         container.AddExtension(new LoggingExtension(CreateLoggerFactory()));
 
         // Регистрируем DataContext

@@ -13,6 +13,7 @@ namespace WinFormsApp1.Repositories.Implementations;
 internal class FacultyRepository : IFacultyRepository
 {
     private readonly DataContext _context;
+    //использование логгирования
     private readonly ILogger<FacultyRepository> _logger;
 
     public FacultyRepository(DataContext context, ILogger<FacultyRepository> logger)

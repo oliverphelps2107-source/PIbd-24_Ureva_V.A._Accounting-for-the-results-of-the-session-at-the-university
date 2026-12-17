@@ -19,6 +19,7 @@ public class DataContext : DbContext
     public DbSet<Exam> Exams { get; set; } = null!;
     public DbSet<SessionResult> SessionResults { get; set; } = null!;
 
+    //подключение миграции
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         optionsBuilder.UseNpgsql("Host=localhost;Port=5432;Database=SessionAccountingDb;Username=postgres");

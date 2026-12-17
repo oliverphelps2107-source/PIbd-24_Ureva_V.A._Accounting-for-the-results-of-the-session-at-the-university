@@ -30,7 +30,7 @@ internal class ExamRepository : IExamRepository
     {
         _logger.LogInformation("Добавление объекта (транзакция)");
         _logger.LogDebug("Объект: {json}", JsonSerializer.Serialize(exam, _jsonOptions));
-
+        //транзакции
         using var transaction = _context.Database.BeginTransaction();
         try
         {
