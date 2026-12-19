@@ -40,6 +40,9 @@
             examToolStripMenuItem = new ToolStripMenuItem();
             sessionResultToolStripMenuItem = new ToolStripMenuItem();
             отчётыToolStripMenuItem = new ToolStripMenuItem();
+            directoryReportToolStripMenuItem = new ToolStripMenuItem();
+            carFuelReportToolStripMenuItem = new ToolStripMenuItem();
+            refuelChartReportToolStripMenuItem = new ToolStripMenuItem();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
@@ -114,13 +117,35 @@
             sessionResultToolStripMenuItem.Name = "sessionResultToolStripMenuItem";
             sessionResultToolStripMenuItem.Size = new Size(220, 26);
             sessionResultToolStripMenuItem.Text = "Результаты сессии";
-            sessionResultToolStripMenuItem.Click += examToolStripMenuItem_Click;
+            sessionResultToolStripMenuItem.Click += sessionResultToolStripMenuItem_Click;
             // 
             // отчётыToolStripMenuItem
             // 
+            отчётыToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { directoryReportToolStripMenuItem, carFuelReportToolStripMenuItem, refuelChartReportToolStripMenuItem });
             отчётыToolStripMenuItem.Name = "отчётыToolStripMenuItem";
             отчётыToolStripMenuItem.Size = new Size(73, 24);
             отчётыToolStripMenuItem.Text = "Отчёты";
+            // 
+            // directoryReportToolStripMenuItem
+            // 
+            directoryReportToolStripMenuItem.Name = "directoryReportToolStripMenuItem";
+            directoryReportToolStripMenuItem.Size = new Size(332, 26);
+            directoryReportToolStripMenuItem.Text = "Документ со справочниками word";
+            directoryReportToolStripMenuItem.Click += DirectoryReportToolStripMenuItem_Click;
+            // 
+            // carFuelReportToolStripMenuItem
+            // 
+            carFuelReportToolStripMenuItem.Name = "carFuelReportToolStripMenuItem";
+            carFuelReportToolStripMenuItem.Size = new Size(332, 26);
+            carFuelReportToolStripMenuItem.Text = "Ведомость по экзаменам exel";
+            carFuelReportToolStripMenuItem.Click += CarFuelReportToolStripMenuItem_Click;
+            // 
+            // refuelChartReportToolStripMenuItem
+            // 
+            refuelChartReportToolStripMenuItem.Name = "refuelChartReportToolStripMenuItem";
+            refuelChartReportToolStripMenuItem.Size = new Size(332, 26);
+            refuelChartReportToolStripMenuItem.Text = "Распределение стипендий pdf";
+            refuelChartReportToolStripMenuItem.Click += RefuelChartReportToolStripMenuItem_Click;
             // 
             // MainForm
             // 
@@ -152,5 +177,8 @@
         private ToolStripMenuItem examToolStripMenuItem;
         private ToolStripMenuItem sessionResultToolStripMenuItem;
         private ToolStripMenuItem отчётыToolStripMenuItem;
+        private ToolStripMenuItem directoryReportToolStripMenuItem;
+        private ToolStripMenuItem carFuelReportToolStripMenuItem;
+        private ToolStripMenuItem refuelChartReportToolStripMenuItem;
     }
 }
