@@ -35,7 +35,7 @@ namespace WinFormsApp1.Reports.Builders
         {
             var paragraph = _body.AppendChild(new Paragraph());
             var run = paragraph.AppendChild(new Run());
-            run.AppendChild(new RunProperties(new Bold()));
+            run.AppendChild(new RunProperties(new Bold())); //жирный шрифт
             run.AppendChild(new Text(header));
             return this;
         }
@@ -64,7 +64,7 @@ namespace WinFormsApp1.Reports.Builders
             {
                 throw new InvalidOperationException("widths.Length != data.Length");
             }
-
+            //создание таблицы(границы)
             var table = new Table();
             table.AppendChild(new TableProperties(
                 new TableBorders(
@@ -76,7 +76,7 @@ namespace WinFormsApp1.Reports.Builders
                     new InsideVerticalBorder() { Val = new EnumValue<BorderValues>(BorderValues.Single), Size = 12 }
                 )
             ));
-
+            //шапка
             var tr = new TableRow();
             for (var j = 0; j < widths.Length; ++j)
             {
@@ -95,7 +95,7 @@ namespace WinFormsApp1.Reports.Builders
             _body.Append(table);
             return this;
         }
-
+        //сохранение
         public void Build()
         {
             using var wordDocument = WordprocessingDocument.Create(_filePath, WordprocessingDocumentType.Document);

@@ -56,6 +56,7 @@ internal class ExamRepository : IExamRepository
         {
             var exams = _context.Exams
                 .Include(e => e.Student)
+                 .ThenInclude(s => s.Group)
                 .Include(e => e.Discipline)
                 .AsNoTracking()
                 .ToList();

@@ -37,7 +37,7 @@ namespace WinFormsApp1.Reports.Builders
 
         public ExcelBuilder AddHeader(string header, int startIndex, int count)
         {
-            CreateCell(startIndex, _rowIndex, header, StyleIndex.BoldTextWithoutBorder);
+            CreateCell(startIndex, _rowIndex, header, StyleIndex.BoldTextWithoutBorder);//жирный текст
             for (int i = startIndex + 1; i < startIndex + count; ++i)
             {
                 CreateCell(i, _rowIndex, "", StyleIndex.BoldTextWithoutBorder);

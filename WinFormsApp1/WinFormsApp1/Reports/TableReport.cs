@@ -11,7 +11,7 @@ public class TableReport
     private readonly IStudentRepository _studentRepository;
     private readonly ILogger<TableReport> _logger;
 
-    private static readonly string[] HeaderRow = ["Студент", "Группа", "Дисциплина", "Оценка", "Дата"];
+    private static readonly string[] HeaderRow = ["Студент", "Группа", "Дисциплина", "Оценка"];
 
     public TableReport(
         IExamRepository examRepository,
@@ -35,10 +35,10 @@ public class TableReport
                 ?? $"Группа #{groupId}";
 
             new ExcelBuilder(filePath)
-                .AddHeader("Ведомость по экзаменам", 0, 5)
+                .AddHeader("Ведомость по экзаменам", 0, 4)
                 .AddParagraph($"Группа: {group}", 0)
                 .AddParagraph($"за период с {startDate:dd.MM.yyyy} по {endDate:dd.MM.yyyy}", 0)
-                .AddTable([24, 14, 24, 10, 14], GetData(groupId, startDate, endDate))
+                .AddTable([24, 14, 24, 10], GetData(groupId, startDate, endDate))
                 .Build();
 
             _logger.LogInformation("Excel-отчет успешно сформирован: {FilePath}", filePath);
@@ -76,8 +76,7 @@ public class TableReport
             e.StudentName,
             e.GroupNumber,
             e.DisciplineName,
-            e.Grade.ToString(),
-            string.Empty
+            e.Grade.ToString()
         }));
 
         result.Add(
@@ -87,8 +86,7 @@ public class TableReport
             string.Empty,
             exams.Count > 0
                 ? exams.Average(e => (double)e.Grade).ToString("F2")
-                : "0",
-            string.Empty
+                : "0"
         ]);
 
         return result;

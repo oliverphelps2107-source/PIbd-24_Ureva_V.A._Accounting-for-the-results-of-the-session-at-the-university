@@ -75,7 +75,7 @@ namespace WinFormsApp1.Reports.Builders
             titleParagraph.Format.Font.Size = 12;
 
             chart.PlotArea.LineFormat.Width = 1;
-            chart.PlotArea.LineFormat.Visible = true;
+            chart.PlotArea.LineFormat.Visible = false;
             var legend = chart.RightArea.AddLegend();
             legend.Format.Font.Size = 9;
 

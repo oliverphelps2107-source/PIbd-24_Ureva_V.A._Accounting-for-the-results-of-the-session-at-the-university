@@ -129,22 +129,22 @@
             // directoryReportToolStripMenuItem
             // 
             directoryReportToolStripMenuItem.Name = "directoryReportToolStripMenuItem";
-            directoryReportToolStripMenuItem.Size = new Size(250, 26);
-            directoryReportToolStripMenuItem.Text = "Документ со справочниками";
+            directoryReportToolStripMenuItem.Size = new Size(332, 26);
+            directoryReportToolStripMenuItem.Text = "Документ со справочниками word";
             directoryReportToolStripMenuItem.Click += DirectoryReportToolStripMenuItem_Click;
             // 
             // carFuelReportToolStripMenuItem
             // 
             carFuelReportToolStripMenuItem.Name = "carFuelReportToolStripMenuItem";
-            carFuelReportToolStripMenuItem.Size = new Size(250, 26);
-            carFuelReportToolStripMenuItem.Text = "Ведомость по экзаменам";
+            carFuelReportToolStripMenuItem.Size = new Size(332, 26);
+            carFuelReportToolStripMenuItem.Text = "Ведомость по экзаменам exel";
             carFuelReportToolStripMenuItem.Click += CarFuelReportToolStripMenuItem_Click;
             // 
             // refuelChartReportToolStripMenuItem
             // 
             refuelChartReportToolStripMenuItem.Name = "refuelChartReportToolStripMenuItem";
-            refuelChartReportToolStripMenuItem.Size = new Size(250, 26);
-            refuelChartReportToolStripMenuItem.Text = "Распределение стипендий";
+            refuelChartReportToolStripMenuItem.Size = new Size(332, 26);
+            refuelChartReportToolStripMenuItem.Text = "Распределение стипендий pdf";
             refuelChartReportToolStripMenuItem.Click += RefuelChartReportToolStripMenuItem_Click;
             // 
             // MainForm

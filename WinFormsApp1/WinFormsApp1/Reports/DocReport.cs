@@ -25,7 +25,7 @@ public class DocReport
         _disciplineRepository = disciplineRepository ?? throw new ArgumentNullException(nameof(disciplineRepository));
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
     }
-
+    //создание файла
     public bool CreateDoc(string filePath, bool includeFaculties, bool includeDepartments, bool includeGroups, bool includeDisciplines)
     {
         _logger.LogInformation(
@@ -58,7 +58,7 @@ public class DocReport
             return false;
         }
     }
-
+    //данные,которые попадают в таблицу
     private List<string[]> GetFaculties() =>
     [
         ["Id", "Название"],
