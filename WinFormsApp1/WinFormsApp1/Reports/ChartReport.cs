@@ -42,7 +42,7 @@ public class ChartReport
     {
         return _sessionResultRepository
             .ReadSessionResults()
-            .Where(x => x.Scholarship > 0)
+            .Where(x => x.Scholarship > 0)//стипендия
             .GroupBy(x => x.StudentId)
             .Select(g => (
                 Caption: g.First().Student?.FullName ?? $"Студент #{g.Key}",

@@ -62,6 +62,7 @@ public class DocReport
     private List<string[]> GetFaculties() =>
     [
         ["Id", "Название"],
+        //select факультет превращается  в массив строк
         .. _facultyRepository.ReadFaculties().Select(x => new[] { x.Id.ToString(), x.Name })
     ];
 

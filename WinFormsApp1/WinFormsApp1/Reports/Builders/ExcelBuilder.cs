@@ -42,7 +42,7 @@ namespace WinFormsApp1.Reports.Builders
             {
                 CreateCell(i, _rowIndex, "", StyleIndex.BoldTextWithoutBorder);
             }
-
+            //обьединение ячеек заголовка
             _mergeCells.Append(new MergeCell()
             {
                 Reference = new StringValue($"{GetExcelColumnName(startIndex)}{_rowIndex}:{GetExcelColumnName(startIndex + count - 1)}{_rowIndex}")
@@ -74,6 +74,7 @@ namespace WinFormsApp1.Reports.Builders
                 throw new InvalidOperationException("widths.Length != data.Length");
             }
 
+            // ширина колонок
             uint counter = 1;
             int coef = 2;
             _columns.Append(columnsWidths.Select(x => new Column
@@ -84,6 +85,7 @@ namespace WinFormsApp1.Reports.Builders
                 CustomWidth = true
             }));
 
+            //шапка
             for (var j = 0; j < data.First().Length; ++j)
             {
                 CreateCell(j, _rowIndex, data.First()[j], StyleIndex.BoldTextWithBorder);
@@ -91,6 +93,7 @@ namespace WinFormsApp1.Reports.Builders
 
             _rowIndex++;
 
+            // строки данных (обычный текст, с рамкой)
             for (var i = 1; i < data.Count - 1; ++i)
             {
                 for (var j = 0; j < data[i].Length; ++j)
@@ -101,6 +104,7 @@ namespace WinFormsApp1.Reports.Builders
                 _rowIndex++;
             }
 
+            // последняя строка
             if (data.Count > 1)
             {
                 for (var j = 0; j < data.Last().Length; ++j)
@@ -125,10 +129,10 @@ namespace WinFormsApp1.Reports.Builders
 
             if (_columns.HasChildren)
             {
-                worksheetPart.Worksheet.Append(_columns);
+                worksheetPart.Worksheet.Append(_columns); // ширина колонок
             }
 
-            worksheetPart.Worksheet.Append(_sheetData);
+            worksheetPart.Worksheet.Append(_sheetData); // все строки и ячейки
 
             var sheets = spreadsheetDocument.WorkbookPart!.Workbook.AppendChild(new Sheets());
             var sheet = new Sheet()
@@ -141,7 +145,7 @@ namespace WinFormsApp1.Reports.Builders
 
             if (_mergeCells.HasChildren)
             {
-                worksheetPart.Worksheet.InsertAfter(_mergeCells, worksheetPart.Worksheet.Elements<SheetData>().First());
+                worksheetPart.Worksheet.InsertAfter(_mergeCells, worksheetPart.Worksheet.Elements<SheetData>().First()); // объединённые ячейки
             }
 
             workbookPart.Workbook.Save();
@@ -152,6 +156,7 @@ namespace WinFormsApp1.Reports.Builders
             var workbookStylesPart = workbookPart.AddNewPart<WorkbookStylesPart>();
             workbookStylesPart.Stylesheet = new Stylesheet();
 
+            // шрифты
             var fonts = new Fonts() { Count = 2, KnownFonts = BooleanValue.FromBoolean(true) };
             fonts.Append(new DocumentFormat.OpenXml.Spreadsheet.Font
             {
@@ -162,7 +167,7 @@ namespace WinFormsApp1.Reports.Builders
             });
             fonts.Append(new DocumentFormat.OpenXml.Spreadsheet.Font
             {
-                Bold = new Bold(),
+                Bold = new Bold(),//создание жирного текста
                 FontSize = new FontSize() { Val = 11 },
                 FontName = new FontName() { Val = "Calibri" },
                 FontFamilyNumbering = new FontFamilyNumbering() { Val = 2 },
@@ -170,6 +175,7 @@ namespace WinFormsApp1.Reports.Builders
             });
             workbookStylesPart.Stylesheet.Append(fonts);
 
+            // заливка
             var fills = new Fills() { Count = 2 };
             fills.Append(new Fill
             {
@@ -181,6 +187,7 @@ namespace WinFormsApp1.Reports.Builders
             });
             workbookStylesPart.Stylesheet.Append(fills);
 
+            // рамки (0 — без рамки, 1 — тонкие со всех сторон)
             var borders = new Borders() { Count = 2 };
             borders.Append(new Border
             {
@@ -200,6 +207,7 @@ namespace WinFormsApp1.Reports.Builders
             });
             workbookStylesPart.Stylesheet.Append(borders);
 
+            // форматы ячеек
             var cellFormats = new CellFormats() { Count = 4 };
             cellFormats.Append(new CellFormat
             {
@@ -208,6 +216,7 @@ namespace WinFormsApp1.Reports.Builders
                 FontId = 0,
                 BorderId = 0,
                 FillId = 0,
+                //выравнивание
                 Alignment = new Alignment()
                 {
                     Horizontal = HorizontalAlignmentValues.Left,
@@ -260,6 +269,7 @@ namespace WinFormsApp1.Reports.Builders
             workbookStylesPart.Stylesheet.Append(cellFormats);
         }
 
+        // Индексы стилей ячеек
         private enum StyleIndex
         {
             SimpleTextWithoutBorder = 0,
@@ -271,11 +281,11 @@ namespace WinFormsApp1.Reports.Builders
         private void CreateCell(int columnIndex, uint rowIndex, string text, StyleIndex styleIndex)
         {
             var columnName = GetExcelColumnName(columnIndex);
-            var cellReference = columnName + rowIndex;
+            var cellReference = columnName + rowIndex; 
             var row = _sheetData.Elements<Row>().FirstOrDefault(r => r.RowIndex != null && r.RowIndex.Value == rowIndex);
             if (row == null)
             {
-                row = new Row() { RowIndex = rowIndex };
+                row = new Row() { RowIndex = rowIndex }; // создание строки
                 _sheetData.Append(row);
             }
 
@@ -296,15 +306,16 @@ namespace WinFormsApp1.Reports.Builders
                     }
                 }
 
-                newCell = new Cell() { CellReference = cellReference };
+                newCell = new Cell() { CellReference = cellReference }; // создание ячейки
                 row.InsertBefore(newCell, refCell);
             }
 
-            newCell.CellValue = new CellValue(text);
+            newCell.CellValue = new CellValue(text);       // текст ячейки
             newCell.DataType = CellValues.String;
-            newCell.StyleIndex = (uint)styleIndex;
+            newCell.StyleIndex = (uint)styleIndex;         // применение стиля 
         }
 
+        // Преобразование номера колонки в букву 
         private static string GetExcelColumnName(int columnNumber)
         {
             columnNumber += 1;

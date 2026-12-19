@@ -9,17 +9,20 @@ public class TableReport
 {
     private readonly IExamRepository _examRepository;
     private readonly IStudentRepository _studentRepository;
+    private readonly IGroupRepository _groupRepository;
     private readonly ILogger<TableReport> _logger;
 
-    private static readonly string[] HeaderRow = ["Студент", "Группа", "Дисциплина", "Оценка"];
+    private static readonly string[] HeaderRow = ["Студент", "Группа", "Дисциплина", "Оценка", "Дата"];
 
     public TableReport(
         IExamRepository examRepository,
         IStudentRepository studentRepository,
+        IGroupRepository groupRepository,
         ILogger<TableReport> logger)
     {
         _examRepository = examRepository ?? throw new ArgumentNullException(nameof(examRepository));
         _studentRepository = studentRepository ?? throw new ArgumentNullException(nameof(studentRepository));
+        _groupRepository = groupRepository ?? throw new ArgumentNullException(nameof(groupRepository));
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
     }
 
@@ -30,15 +33,13 @@ public class TableReport
             filePath, groupId, startDate, endDate);
         try
         {
-            var group = _studentRepository.ReadStudents()
-                .FirstOrDefault(s => s.Id == groupId)?.Group?.Number
-                ?? $"Группа #{groupId}";
+            var group = _groupRepository.ReadGroupById(groupId).Number;
 
             new ExcelBuilder(filePath)
-                .AddHeader("Ведомость по экзаменам", 0, 4)
+                .AddHeader("Ведомость по экзаменам", 0, 5)
                 .AddParagraph($"Группа: {group}", 0)
                 .AddParagraph($"за период с {startDate:dd.MM.yyyy} по {endDate:dd.MM.yyyy}", 0)
-                .AddTable([24, 14, 24, 10], GetData(groupId, startDate, endDate))
+                .AddTable([24, 14, 24, 10, 14], GetData(groupId, startDate, endDate))
                 .Build();
 
             _logger.LogInformation("Excel-отчет успешно сформирован: {FilePath}", filePath);
@@ -57,14 +58,20 @@ public class TableReport
             .Where(s => s.GroupId == groupId)
             .ToDictionary(s => s.Id, s => s);
 
+        var fromDate = startDate.Date;
+        var toDate = endDate.Date;
+        //where
         var exams = _examRepository.ReadExams()
             .Where(e => students.ContainsKey(e.StudentId))
+            .Where(e => e.ExamDate.ToLocalTime().Date >= fromDate
+                     && e.ExamDate.ToLocalTime().Date <= toDate)
             .Select(e => new
             {
                 StudentName = e.Student?.FullName ?? e.StudentId.ToString(),
                 GroupNumber = e.Student?.Group?.Number ?? string.Empty,
                 DisciplineName = e.Discipline?.Name ?? e.DisciplineId.ToString(),
-                Grade = (int)e.Grade
+                Grade = (int)e.Grade,
+                Date = e.ExamDate.ToLocalTime().ToString("dd.MM.yyyy")
             })
             .OrderBy(e => e.StudentName)
             .ThenBy(e => e.DisciplineName)
@@ -76,7 +83,8 @@ public class TableReport
             e.StudentName,
             e.GroupNumber,
             e.DisciplineName,
-            e.Grade.ToString()
+            e.Grade.ToString(),
+            e.Date
         }));
 
         result.Add(
@@ -86,7 +94,8 @@ public class TableReport
             string.Empty,
             exams.Count > 0
                 ? exams.Average(e => (double)e.Grade).ToString("F2")
-                : "0"
+                : "0",
+            string.Empty
         ]);
 
         return result;

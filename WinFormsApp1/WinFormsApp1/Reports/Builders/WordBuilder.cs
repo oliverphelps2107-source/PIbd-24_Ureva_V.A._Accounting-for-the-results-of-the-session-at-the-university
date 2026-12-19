@@ -89,6 +89,7 @@ namespace WinFormsApp1.Reports.Builders
 
             table.Append(data.Skip(1).Select(x =>
                 new TableRow(x.Select((y, idx) => new TableCell(
+                    //ширина колонок
                     new TableCellProperties(new TableCellWidth() { Width = widths[idx].ToString(), Type = TableWidthUnitValues.Dxa }),
                     new Paragraph(new Run(new Text(y))))))));
 

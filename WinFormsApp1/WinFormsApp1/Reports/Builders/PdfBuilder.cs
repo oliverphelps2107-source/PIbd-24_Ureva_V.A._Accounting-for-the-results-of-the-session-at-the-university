@@ -58,14 +58,14 @@ namespace WinFormsApp1.Reports.Builders
                 return this;
             }
 
-            var chart = new Chart(ChartType.Pie2D);
+            var chart = new Chart(ChartType.Pie2D);//диаграмма
             var series = chart.SeriesCollection.AddSeries();
             series.Add(data.Select(x => x.Value).ToArray());
 
             var xseries = chart.XValues.AddXSeries();
             xseries.Add(data.Select(x => x.Caption).ToArray());
 
-            chart.DataLabel.Type = DataLabelType.Percent;
+            chart.DataLabel.Type = DataLabelType.Percent;//проценты
             chart.DataLabel.Position = DataLabelPosition.OutsideEnd;
             chart.Width = Unit.FromCentimeter(16);
             chart.Height = Unit.FromCentimeter(10);
